@@ -1,0 +1,28 @@
+# Frontend Dockerfile - React App
+FROM node:18-alpine AS builder
+
+WORKDIR /app
+
+# Копирование package.json
+COPY frontend/package.json ./
+
+# Установка зависимостей
+RUN npm install
+
+# Копирование исходного кода
+COPY frontend/public ./public
+COPY frontend/src ./src
+COPY frontend/.env .
+
+# Сборка приложения
+RUN npm run build
+
+# Финальный stage - nginx
+FROM nginx:alpine
+
+COPY --from=builder /app/build /usr/share/nginx/html
+COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 3000
+
+CMD ["nginx", "-g", "daemon off;"]

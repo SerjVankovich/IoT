@@ -1,0 +1,55 @@
+<circuit version="1.1.0-SR2" rev="260312" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" >
+
+<item itemtype="Subcircuit" CircId="Uno-1" mainComp="false" Show_id="true" Show_Val="false" Pos="-96,-324" rotation="0" hflip="1" vflip="1" label="Uno-1" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Logic_Symbol="false">
+<mainCompProps MainCompId="mega328-109" Frequency="16 MHz" Program="Users/svankovich/Library/Caches/arduino/sketches/410741D75E41DB26B6A7DF94415DCDD8/sketch_apr28a.ino.hex" Auto_Load="false" saveEepr="true" MainMcu="true" SerialMon="-1" />
+</item>
+
+<item itemtype="Potentiometer" CircId="Potentiometer-9" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="-24,-52" rotation="0" hflip="1" vflip="1" label="Potentiometer-9" idLabPos="-16,-40" labelrot="0" valLabPos="15,-20" valLabRot="0" Resistance="1 kΩ" Value_Ohm="28 Ω" Slider="false" Scale="1" />
+
+<item itemtype="Subcircuit" CircId="Pulse_generator_A-10" mainComp="false" Show_id="true" Show_Val="false" Pos="-360,-264" rotation="0" hflip="1" vflip="1" label="Pulse_generator_A-10" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0">
+<mainCompProps MainCompId="Clock-257" Out="true" Running="true" Voltage="5 V" Freq="1000 Hz" Always_On="true" />
+</item>
+
+<item itemtype="Hd44780" CircId="Hd44780-11" mainComp="false" Show_id="true" Show_Val="false" Pos="-196,-384" rotation="0" hflip="1" vflip="1" label="Hd44780-11" idLabPos="70,-82" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="2" Cols="16" />
+
+<item itemtype="Ground" CircId="Ground-14" mainComp="false" Show_id="false" Show_Val="false" Pos="-212,-68" rotation="0" hflip="1" vflip="1" label="Ground-14" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="SerialPort" CircId="SerialPort-31" mainComp="false" Show_id="false" Show_Val="false" Pos="-352,-384" rotation="0" hflip="1" vflip="1" label="SerialPort-31" idLabPos="-20,-32" labelrot="0" valLabPos="-16,20" valLabRot="0" Auto="false" Port="/tmp/vserial1" Baudrate="9600 _Bd" DataBits="8 _bits" StopBits="1 _bits" SerialMon="false" />
+
+<item itemtype="Node" CircId="Node-22" mainComp="false" Pos="-172,-188" />
+
+<item itemtype="Node" CircId="Node-23" mainComp="false" Pos="-88,-188" />
+
+<item itemtype="Connector" uid="Connector-25" startpinid="Hd44780-11-PinRS" endpinid="Uno-1-12" pointList="-180,-376,-180,-204,-88,-204" />
+
+<item itemtype="Connector" uid="Connector-35" startpinid="Hd44780-11-PinEn" endpinid="Uno-1-11" pointList="-164,-376,-164,-212,-88,-212" />
+
+<item itemtype="Connector" uid="Connector-59" startpinid="Node-22-1" endpinid="Ground-14-Gnd" pointList="-172,-188,-172,-84,-212,-84" />
+
+<item itemtype="Connector" uid="Connector-60" startpinid="Hd44780-11-PinRW" endpinid="Node-22-0" pointList="-172,-376,-172,-188" />
+
+<item itemtype="Connector" uid="Connector-62" startpinid="Potentiometer-9-PinA" endpinid="Node-23-1" pointList="-40,-52,-88,-52,-88,-188" />
+
+<item itemtype="Connector" uid="Connector-63" startpinid="Node-22-2" endpinid="Node-23-0" pointList="-172,-188,-88,-188" />
+
+<item itemtype="Connector" uid="Connector-64" startpinid="Node-23-2" endpinid="Uno-1-GND2" pointList="-88,-188,-88,-188" />
+
+<item itemtype="Connector" uid="Connector-79" startpinid="Potentiometer-9-PinB" endpinid="Uno-1-5V0" pointList="-8,-52,92,-52,92,-228,56,-228" />
+
+<item itemtype="Connector" uid="Connector-80" startpinid="Potentiometer-9-PinM" endpinid="Uno-1-A0" pointList="-24,-36,124,-36,124,-268,56,-268" />
+
+<item itemtype="Connector" uid="Connector-93" startpinid="Pulse_generator_A-10-Q" endpinid="Uno-1-2" pointList="-280,-216,-228,-216,-228,-292,-88,-292" />
+
+<item itemtype="Connector" uid="Connector-94" startpinid="Hd44780-11-dataPin4" endpinid="Uno-1-7" pointList="-124,-376,-124,-252,-88,-252" />
+
+<item itemtype="Connector" uid="Connector-95" startpinid="Hd44780-11-dataPin5" endpinid="Uno-1-6" pointList="-116,-376,-116,-260,-88,-260" />
+
+<item itemtype="Connector" uid="Connector-96" startpinid="Hd44780-11-dataPin6" endpinid="Uno-1-5" pointList="-108,-376,-108,-268,-88,-268" />
+
+<item itemtype="Connector" uid="Connector-97" startpinid="Hd44780-11-dataPin7" endpinid="Uno-1-4" pointList="-100,-376,-100,-276,-88,-276" />
+
+<item itemtype="Connector" uid="Connector-98" startpinid="SerialPort-31-pin1" endpinid="Uno-1-1" pointList="-392,-376,-392,-300,-88,-300" />
+
+<item itemtype="Connector" uid="Connector-99" startpinid="SerialPort-31-pin0" endpinid="Uno-1-0" pointList="-392,-392,-444,-392,-444,-308,-88,-308" />
+
+</circuit>

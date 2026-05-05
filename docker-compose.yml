@@ -1,0 +1,46 @@
+version: '3.9'
+
+services:
+  # Flask Backend API
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: water-flow-api
+    ports:
+      - "5000:5000"
+    environment:
+      - DB_PATH=/app/data/water_flow.db
+      - FLASK_ENV=production
+    volumes:
+      - ./data:/app/data
+    networks:
+      - water-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  # React Frontend
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: water-flow-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+    networks:
+      - water-network
+    restart: unless-stopped
+
+networks:
+  water-network:
+    driver: bridge
+
+volumes:
+  data:
+    driver: local

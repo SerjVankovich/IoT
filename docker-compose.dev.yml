@@ -1,0 +1,22 @@
+# Docker Compose Override для разработки
+# Используйте: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+# Включает горячую перезагрузку и расширенные логи
+
+version: '3.9'
+
+services:
+  api:
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=True
+    volumes:
+      - .:/app
+    command: python app.py
+
+  frontend:
+    environment:
+      - REACT_APP_DEBUG=True
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    command: npm start
